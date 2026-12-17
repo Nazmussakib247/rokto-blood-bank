@@ -64,5 +64,11 @@ $h2 = password_hash('two-password', PASSWORD_DEFAULT);
 check('fingerprint stable',        password_fingerprint($h1) === password_fingerprint($h1));
 check('fingerprint changes',       password_fingerprint($h1) !== password_fingerprint($h2));
 
+// Bangla and English dictionaries carry the same keys
+$bn = require __DIR__ . '/../lang/bn.php';
+$en = require __DIR__ . '/../lang/en.php';
+check('every English key has Bangla',  array_diff_key($en, $bn) === []);
+check('every Bangla key has English',  array_diff_key($bn, $en) === []);
+
 echo PHP_EOL . ($total - $failed) . "/{$total} passed" . PHP_EOL;
 exit($failed > 0 ? 1 : 0);
