@@ -1,0 +1,14 @@
+/* Dashboard. */
+.dash-section { padding: 40px 0 72px; min-height: 70vh; }
+.dash-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); padding: 30px; }
+.side-nav { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); }
+.side-nav .list-group-item { border: 0; border-bottom: 1px solid var(--line); padding: .8rem 1rem; color: var(--ink-2); font-weight: 500; }
+.side-nav .list-group-item:last-child { border-bottom: 0; }
+.side-nav .list-group-item i { width: 1.25rem; color: var(--ink-3); }
+.side-nav .list-group-item:hover { background: var(--brand-soft); color: var(--brand); }
+.side-nav .list-group-item.active { background: var(--brand-soft); color: var(--brand); font-weight: 600; box-shadow: inset 3px 0 0 var(--brand); }
+.side-nav .list-group-item.active i { color: var(--brand); }
+.elig-ok { border-left: 5px solid #16794c; }
+.elig-wait { border-left: 5px solid #e0a100; }
+@media (max-width: 575.98px) { .dash-card { padding: 22px 18px; } }
+html[data-theme="dark"] .dash-card { background: var(--surface); border-color: var(--line); }

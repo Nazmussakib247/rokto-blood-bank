@@ -1,0 +1,14 @@
+/* Search page. */
+.search-box .form-text { color: var(--ink-3); }
+.search-box a[data-bs-toggle="collapse"] { font-weight: 600; }
+.results-section { padding: 36px 0 72px; min-height: 40vh; }
+.results-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; margin-bottom: 20px; }
+.count-pill { display: inline-flex; align-items: center; justify-content: center; min-width: 2rem; height: 1.6rem; padding: 0 .55rem; border-radius: 999px; background: var(--brand-soft); color: var(--brand); font-size: .9rem; font-weight: 700; vertical-align: middle; }
+.donor-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); padding: 20px; display: flex; flex-direction: column; transition: box-shadow .2s ease, transform .2s ease, border-color .2s ease; }
+.donor-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); border-color: #f3c6cd; }
+.donor-card h5 { font-size: 1.05rem; font-weight: 700; }
+.donor-avatar { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; background: var(--canvas); color: var(--ink-2); font-weight: 700; border: 1px solid var(--line); }
+.donor-card .bg-chip { min-width: 46px; height: 40px; font-size: 1rem; border-radius: 12px; }
+.donor-meta { color: var(--ink-3); font-size: .92rem; }
+.donor-meta i { color: var(--brand); width: 14px; }
+html[data-theme="dark"] .donor-avatar { background: #1d2330; }

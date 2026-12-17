@@ -1,0 +1,8 @@
+/* Request view page. */
+.page-wrap { padding: 40px 0 72px; min-height: 60vh; }
+.req-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 28px; }
+.meta-row { display: flex; justify-content: space-between; gap: 1rem; padding: .65rem 0; border-bottom: 1px solid var(--line); }
+.meta-row:last-child { border-bottom: 0; }
+.meta-row > :first-child { color: var(--ink-3); }
+.offer-card { border: 1px solid var(--line); border-radius: 12px; padding: 1rem; background: var(--surface); }
+@media (max-width: 575.98px) { .req-card { padding: 22px 18px; } }

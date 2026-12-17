@@ -1,0 +1,20 @@
+/* About page. */
+.content-section { padding: 0 0 72px; }
+.content-section > .container > .row:first-child { margin-top: -44px; position: relative; z-index: 2; }
+.content-section .card { margin-bottom: 1rem; box-shadow: var(--shadow); }
+.content-section .card-header { color: var(--brand); font-size: 1.1rem; display: flex; align-items: center; gap: .5rem; }
+.content-section .card-header::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--brand); }
+.content-section .card-body p { color: var(--ink-2); margin: 0; line-height: 1.85; }
+.content-section .card-body ul { margin: 0; padding-left: 1.2rem; color: var(--ink-2); line-height: 1.9; }
+.team-member { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); padding: 32px 24px; text-align: center; }
+.team-member img { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; border: 4px solid var(--brand-soft); margin-bottom: 1rem; }
+.team-member h5 { margin-bottom: .2rem; }
+.team-member p { color: var(--ink-3); margin-bottom: .5rem; }
+.team-member a { font-size: 1.25rem; color: var(--ink-3) !important; }
+.team-member a:hover { color: var(--brand) !important; }
+html[data-theme="dark"] .team-member { background: var(--surface); border-color: var(--line); }
+
+.team-member .team-loc { font-size: .9rem; color: var(--ink-3); }
+.team-member .team-links { display: flex; gap: .5rem; justify-content: center; margin-top: .75rem; }
+.team-member .team-links a { font-size: .85rem; color: var(--ink-2) !important; }
+.team-member .team-links a:hover { color: var(--brand) !important; border-color: var(--brand); background: var(--brand-soft); }

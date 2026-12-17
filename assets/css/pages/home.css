@@ -1,0 +1,77 @@
+/* Home page. Shared tokens and components are in app.css. */
+
+.hero-section {
+    position: relative; overflow: hidden; color: #fff;
+    background:
+        radial-gradient(900px 420px at 90% 0%, rgba(255, 255, 255, .16), transparent 60%),
+        radial-gradient(600px 300px at 0% 100%, rgba(0, 0, 0, .18), transparent 60%),
+        linear-gradient(135deg, #c8102e 0%, #8f0a20 100%);
+    padding: 80px 0 120px;
+}
+.hero-section::before {
+    content: ""; position: absolute; right: -120px; top: -120px; width: 420px; height: 420px; border-radius: 50%;
+    border: 70px solid rgba(255, 255, 255, .05);
+}
+.hero-section .container { position: relative; z-index: 1; }
+.hero-eyebrow { display: inline-flex; align-items: center; font-size: .9rem; font-weight: 600; background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .2); padding: .35rem .9rem; border-radius: 999px; margin-bottom: 1.25rem; }
+.hero-section h1 { color: #fff; font-size: clamp(2.1rem, 4.6vw, 3.4rem); font-weight: 700; line-height: 1.2; margin-bottom: 1.1rem; }
+.hero-section .lead { color: rgba(255, 255, 255, .88); font-size: 1.15rem; max-width: 540px; margin-bottom: 2rem; }
+.hero-buttons { display: flex; flex-wrap: wrap; gap: .75rem; }
+.hero-buttons .btn-light { color: var(--brand); border: none; }
+.hero-buttons .btn-light:hover { background: #fff3f5; color: var(--brand-dark); }
+.hero-buttons .btn-outline-light { border-width: 1.5px; }
+.hero-buttons .btn-outline-light:hover { color: var(--brand); }
+
+.quick-search { background: var(--surface); color: var(--ink); border-radius: 20px; padding: 28px; box-shadow: 0 24px 60px rgba(40, 0, 8, .35); }
+.quick-search h2 { color: var(--ink); }
+.bg-picker { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; }
+.bg-option { display: flex; align-items: center; justify-content: center; height: 46px; border: 1.5px solid var(--line); border-radius: 12px; font-weight: 700; color: var(--ink-2); cursor: pointer; transition: all .15s ease; user-select: none; }
+.bg-option:hover { border-color: var(--brand); color: var(--brand); }
+.btn-check:checked + .bg-option { background: var(--brand); border-color: var(--brand); color: #fff; box-shadow: 0 6px 14px rgba(200, 16, 46, .3); }
+.btn-check:focus-visible + .bg-option { box-shadow: 0 0 0 .2rem rgba(200, 16, 46, .25); }
+
+.stats-section { margin-top: -56px; position: relative; z-index: 2; padding-bottom: 24px; }
+.stats-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.stat-card { display: flex; align-items: center; gap: 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px 22px; }
+.stat-icon { width: 52px; height: 52px; border-radius: 14px; background: var(--brand-soft); color: var(--brand); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; }
+.stat-number { font-size: 1.7rem; font-weight: 700; color: var(--ink); line-height: 1.1; }
+.stat-label { font-size: .92rem; color: var(--ink-3); }
+@media (max-width: 991.98px) { .stats-strip { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 575.98px) { .stat-card { padding: 16px; gap: .75rem; } .stat-icon { width: 44px; height: 44px; font-size: 1.1rem; } .stat-number { font-size: 1.35rem; } }
+
+.how-section, .features-section, .blood-groups-section, .cta-section { padding: 80px 0; }
+.how-section { padding-top: 64px; }
+.features-section { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+
+.step-card { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px 26px; height: 100%; box-shadow: var(--shadow-sm); }
+.step-num { position: absolute; top: 18px; right: 22px; font-size: 2.6rem; font-weight: 700; color: var(--line); line-height: 1; }
+.step-icon { width: 54px; height: 54px; border-radius: 14px; background: var(--brand); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; margin-bottom: 1.1rem; box-shadow: 0 8px 18px rgba(200, 16, 46, .25); }
+.step-card h3, .feature-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: .5rem; }
+.step-card p, .feature-card p { color: var(--ink-3); margin: 0; }
+
+.feature-card { background: var(--canvas); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 26px; height: 100%; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+.feature-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: #f3c6cd; }
+.feature-icon { width: 48px; height: 48px; border-radius: 12px; background: var(--brand-soft); color: var(--brand); display: flex; align-items: center; justify-content: center; font-size: 1.15rem; margin-bottom: 1rem; }
+
+.blood-group-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 18px; text-align: center; height: 100%; transition: border-color .2s ease, box-shadow .2s ease; }
+.blood-group-card:hover { border-color: #f3c6cd; box-shadow: var(--shadow); }
+.blood-type { display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 50%; background: var(--brand-soft); color: var(--brand); font-size: 1.45rem; font-weight: 700; margin-bottom: .8rem; }
+.compatibility { font-size: .9rem; color: var(--ink-3); line-height: 1.7; }
+
+.cta-section { padding-top: 0; }
+.cta-box { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 36px 40px; box-shadow: var(--shadow); }
+.cta-box h2 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); margin-bottom: .35rem; }
+.cta-box p { color: var(--ink-3); margin: 0; max-width: 560px; }
+
+@media (max-width: 767.98px) {
+    .hero-section { padding: 48px 0 96px; }
+    .quick-search { padding: 22px; }
+    .how-section, .features-section, .blood-groups-section, .cta-section { padding: 56px 0; }
+    .cta-section { padding-top: 0; }
+    .cta-box { padding: 26px 22px; }
+}
+
+html[data-theme="dark"] .features-section { background: #131823; }
+html[data-theme="dark"] .feature-card { background: var(--canvas) !important; }
+html[data-theme="dark"] .cta-box,
+html[data-theme="dark"] .quick-search { background: var(--surface); }

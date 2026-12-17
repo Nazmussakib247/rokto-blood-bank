@@ -1,0 +1,8 @@
+/* Requests board. */
+.page-hero .btn-light { font-weight: 600; }
+.board { padding: 36px 0 72px; min-height: 45vh; }
+.rq-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); padding: 22px; height: 100%; display: flex; flex-direction: column; transition: box-shadow .2s ease, transform .2s ease, border-color .2s ease; }
+.rq-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); border-color: #f3c6cd; }
+.rq-card h5 { font-weight: 700; }
+.rq-card ul li { color: var(--ink-2); margin-bottom: .35rem; }
+.rq-card hr { border-color: var(--line); opacity: 1; }

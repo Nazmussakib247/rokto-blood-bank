@@ -1,0 +1,6 @@
+/* Request create page. */
+.req-section { padding: 40px 0 72px; min-height: 60vh; }
+.req-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 34px; }
+.match-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+@media (max-width: 575.98px) { .req-card { padding: 22px 18px; } }
+html[data-theme="dark"] .match-card { background: var(--surface) !important; border-color: var(--line) !important; }

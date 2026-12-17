@@ -1,0 +1,8 @@
+/* Notifications page. */
+.n-section { padding: 40px 0 72px; min-height: 60vh; }
+.n-card { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); }
+.n-card .list-group-item { border: 0; border-bottom: 1px solid var(--line); padding: 1rem 1.1rem; color: var(--ink-2); }
+.n-card .list-group-item:last-child { border-bottom: 0; }
+.n-card .list-group-item-warning { background: #fff8f9; color: var(--ink); font-weight: 500; box-shadow: inset 3px 0 0 var(--brand); }
+.n-card .badge { width: 10px; height: 10px; padding: 0; margin-top: .45rem; }
+html[data-theme="dark"] .n-card .list-group-item-warning { background: rgba(255, 92, 115, .08) !important; }
