@@ -1,0 +1,126 @@
+# =============================================================================
+# রক্ত — Apache configuration
+# =============================================================================
+
+Options -Indexes
+DirectoryIndex index.php
+
+# -----------------------------------------------------------------------------
+# Block direct access to secrets, SQL dumps, docs, and VCS/OS cruft
+# -----------------------------------------------------------------------------
+<FilesMatch "^(env\.php|env\.example\.php|\.gitignore|\.htaccess|composer\.(json|lock)|(AUDIT|CHANGELOG|UPGRADE_PLAN|README|CHANGES)\.md|LICENSE|.*\.sql|.*\.log|.*\.bak|.*\.orig|.*\.tmp)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Internal partials must never be requested directly.
+<FilesMatch "^(_error|_header|_footer)\.php$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# -----------------------------------------------------------------------------
+# Custom error pages
+# -----------------------------------------------------------------------------
+# ErrorDocument needs a path from the web root. If the app lives in a
+# subfolder, change these to e.g. /rokto-blood-bank/404.php.
+ErrorDocument 403 /403.php
+ErrorDocument 404 /404.php
+ErrorDocument 500 /500.php
+
+# -----------------------------------------------------------------------------
+# Rewrites
+# -----------------------------------------------------------------------------
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Serve the dynamic sitemap at the conventional URL
+    RewriteRule ^sitemap\.xml$ sitemap.php [L]
+
+    # Bare domain -> home page
+    RewriteRule ^$ home.php [L]
+
+    # Old page names from the first version -> their new pages (301 keeps old links working)
+    RewriteRule ^donate_blood\.php$    register.php  [R=301,L]
+    RewriteRule ^savedata\.php$        register.php  [R=301,L]
+    RewriteRule ^need_blood\.php$      requests.php  [R=301,L]
+    RewriteRule ^search_donors\.php$   search.php    [R=301,L]
+    RewriteRule ^donor_dashboard\.php$ dashboard.php [R=301,L]
+</IfModule>
+
+# -----------------------------------------------------------------------------
+# Security headers
+# -----------------------------------------------------------------------------
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=(), payment=(), usb=()"
+    Header always set Cross-Origin-Opener-Policy "same-origin"
+
+    # Content Security Policy is sent by includes/bootstrap.php, because it
+    # needs a fresh nonce on every request (no 'unsafe-inline' for scripts).
+
+    # HSTS — uncomment once the site is served over HTTPS only.
+    # Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+
+    # Never cache authenticated pages
+    <FilesMatch "^(dashboard|messages|notifications|verify_email|login|register|reset_password|forgot_password|request_view)\.php$">
+        Header set Cache-Control "no-store, no-cache, must-revalidate, private"
+    </FilesMatch>
+</IfModule>
+
+# -----------------------------------------------------------------------------
+# Compression
+# -----------------------------------------------------------------------------
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css
+    AddOutputFilterByType DEFLATE application/javascript application/x-javascript
+    AddOutputFilterByType DEFLATE application/json application/xml
+    AddOutputFilterByType DEFLATE image/svg+xml
+</IfModule>
+
+# -----------------------------------------------------------------------------
+# Browser caching for static assets
+# -----------------------------------------------------------------------------
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpeg               "access plus 6 months"
+    ExpiresByType image/png                "access plus 6 months"
+    ExpiresByType image/webp               "access plus 6 months"
+    ExpiresByType image/svg+xml            "access plus 6 months"
+    ExpiresByType image/x-icon             "access plus 1 year"
+    ExpiresByType text/css                 "access plus 1 month"
+    ExpiresByType application/javascript   "access plus 1 month"
+    ExpiresByType font/woff2               "access plus 1 year"
+    ExpiresDefault                         "access plus 2 days"
+</IfModule>
+
+# -----------------------------------------------------------------------------
+# Uploads: data, never code
+# -----------------------------------------------------------------------------
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^uploads/.*\.(php|phtml|php[3-8]|phps|pl|py|cgi|asp|sh)$ - [F,L,NC]
+</IfModule>
+
+# -----------------------------------------------------------------------------
+# PHP hardening (ignored on PHP-FPM; set these in php.ini there instead)
+# -----------------------------------------------------------------------------
+<IfModule mod_php.c>
+    php_flag  expose_php             off
+    php_flag  allow_url_include      off
+    php_value upload_max_filesize    2M
+    php_value post_max_size          4M
+    php_value max_execution_time     30
+</IfModule>

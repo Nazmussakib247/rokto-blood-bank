@@ -1,0 +1,50 @@
+# রক্ত — robots.txt
+
+User-agent: *
+
+# Public, indexable pages
+Allow: /home.php
+Allow: /search.php
+Allow: /requests.php
+Allow: /donate_blood.php
+Allow: /need_blood.php
+Allow: /why_donate_blood.php
+Allow: /about_us.php
+Allow: /contact_us.php
+Allow: /privacy_policy.php
+Allow: /terms.php
+
+# Personal data — never index
+Disallow: /donor.php
+Disallow: /request_view.php
+Disallow: /messages.php
+Disallow: /notifications.php
+Disallow: /dashboard.php
+
+# Auth flows
+Disallow: /login.php
+Disallow: /logout.php
+Disallow: /verify_email.php
+Disallow: /forgot_password.php
+Disallow: /reset_password.php
+
+# Admin
+Disallow: /admin/
+
+# JSON endpoints and internals
+Disallow: /api/
+Disallow: /get_districts.php
+Disallow: /get_upazilas.php
+Disallow: /get_unions.php
+Disallow: /get_wards.php
+Disallow: /set_lang.php
+Disallow: /includes/
+Disallow: /logs/
+Disallow: /sql/
+Disallow: /uploads/
+
+# Be gentle
+Crawl-delay: 2
+
+# A Sitemap line must be a full URL. When the site is live, add e.g.:
+# Sitemap: https://yourdomain.com/sitemap.xml

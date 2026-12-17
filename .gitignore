@@ -1,0 +1,29 @@
+# Environment / secrets — NEVER commit
+env.php
+
+# Logs
+logs/*.log
+logs/*.txt
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Backup / temp files
+*.bak
+*.orig
+*.tmp
+
+# PHP dependencies (if Composer is added later)
+vendor/
+composer.lock
+
+# IDE files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+logs/.admin_done
