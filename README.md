@@ -8,6 +8,7 @@
 [![MySQL](https://img.shields.io/badge/MySQL-8.0%2B-4479A1?style=flat-square&logo=mysql&logoColor=white)](https://www.mysql.com/)
 [![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952B3?style=flat-square&logo=bootstrap&logoColor=white)](https://getbootstrap.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=flat-square)](LICENSE)
+[![Checks](https://img.shields.io/github/actions/workflow/status/Nazmussakib247/rokto-blood-bank/checks.yml?branch=main&label=checks&style=flat-square)](https://github.com/Nazmussakib247/rokto-blood-bank/actions/workflows/checks.yml)
 [![No Dependencies](https://img.shields.io/badge/dependencies-zero-brightgreen?style=flat-square)](#-tech-stack)
 [![i18n](https://img.shields.io/badge/i18n-বাংলা%20%7C%20English-dc3545?style=flat-square)](#-internationalisation)
 [![Live demo](https://img.shields.io/badge/Live%20demo-bloodbank247.site.je-c8102e?style=flat-square&logo=googlechrome&logoColor=white)](https://bloodbank247.site.je)
@@ -28,7 +29,7 @@ What makes it more than a CRUD directory:
 
 - **Eligibility is computed, never stored.** Donors who donated too recently are filtered out at the SQL level, so an ineligible donor can never appear in a search result anywhere in the app.
 - **Privacy is granular and donor-controlled.** A donor decides independently whether their phone and address are public, and can pause themselves from search entirely. Phone numbers are never shown to guests.
-- **Full bilingual parity.** 554 translation keys in both Bangla and English, verified in CI-style checks — no half-translated screens.
+- **Full bilingual parity.** 554 translation keys in both Bangla and English, checked automatically on every push — no half-translated screens.
 - **Administrative depth down to the ward.** Bangladesh's hierarchy is modelled properly: Division → District → Upazila → Union/Thana → Ward.
 
 ---
@@ -159,7 +160,7 @@ php -S localhost:8000
 #    then open http://localhost:8000/
 ```
 
-The admin is asked to choose a new password on first sign-in. Run `php tests/run_tests.php` for a quick self-check.
+The admin is asked to choose a new password on first sign-in. Run `php tests/run_tests.php` for a quick self-check. GitHub Actions runs the same check, plus a syntax check of every PHP file, on PHP 8.0 to 8.3 for every push.
 
 ---
 
